@@ -36,6 +36,9 @@ jobs:
       - name: サイトを生成
         run: python scripts/build_site.py && (cp google*.html site/ || true)
 
+      - name: IndexNowの準備
+        run: python scripts/indexnow.py prepare
+
       - name: データを保存(コミット)
         run: |
           git config user.name "github-actions"
@@ -50,6 +53,10 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+
+      - name: IndexNowでBingに新しいページを知らせる
+        continue-on-error: true
+        run: python scripts/indexnow.py submit
 
       - name: 新規掲載をXに投稿
         env:
